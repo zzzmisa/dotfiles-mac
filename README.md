@@ -69,7 +69,7 @@ iOSアプリ、Hugo、YouTubeチャンネル、個人データに関する設定
 | VS Code | ESLint、Prettier、GitLens、Copilot、Claude、Codexなど | Flutter拡張 |
 | 動画・音声 | ffmpeg、CapCut、ImageMagick、TTS | YouTube Shorts制作スキル |
 | zsh | mise、共通コマンド | Antigravity、App Store Connect、App Preview変換 |
-| エージェント | GitHub Issue・PR、マージ後の掃除 | iOS・App Store・SNS・写真整理・個人開発メモリ |
+| エージェント | GitHub Issue・PR、マージ後の掃除、プロジェクトの振り返りと改善（`misa-improvement`） | iOS・App Store・SNS・写真整理・個人開発メモリ |
 
 エージェントプロファイルは、Officeでは汎用的なコーディング方針だけを含む
 `coding-agent/profile/AGENTS.office.md` を使用する。

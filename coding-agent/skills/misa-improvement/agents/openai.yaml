@@ -1,0 +1,4 @@
+interface:
+  display_name: "Misa: プロジェクト改善"
+  short_description: "作業履歴の知見を残し、プロジェクトとエージェントの手順を整理する"
+  default_prompt: "$misa-improvement を使って、このプロジェクトで残すべき知見を記録し、改善点と現行環境で不要になった手順を点検・修正してください。"

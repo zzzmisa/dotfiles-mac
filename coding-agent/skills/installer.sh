@@ -7,6 +7,7 @@ script_dir="${0:A:h}"
 skill_names=(
   misa-gh-issue
   misa-gh-pr
+  misa-improvement
   misa-merge-cleanup
   misa-orchestration
   misa-slide-compress
