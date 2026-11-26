@@ -43,5 +43,7 @@ fi
 printf "Reboot system? (y/n) :  "
 IFS= read -r restart_env
 if [[ "$restart_env" = "y" ]]; then
-  sudo shutdown -r now
+  sudo shutdown -r now || exit $?
 fi
+
+(( ${#failed_installers[@]} == 0 ))

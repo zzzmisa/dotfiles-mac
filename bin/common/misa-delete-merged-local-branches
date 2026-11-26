@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 # mainにマージ済みのローカルブランチと、対応するworktreeを削除する。
-# squashマージされたブランチは検出できない（misa-merge-cleanupスキルがghで補完する）。
+# Gitの祖先関係で判定する。PR単位で確認する場合の入口はmisa-merge-cleanupスキル。
 
 base="${1:-main}"
 

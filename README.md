@@ -21,7 +21,8 @@
    zsh設定で共通して使用される。引数を省略した場合は保存済みの環境を使用し、
    まだ保存されていなければ対話形式で選択する。
    途中で失敗したフォルダがあっても残りは続行し、最後に未完了のフォルダを一覧で表示する。
-   各フォルダの出力にある `❌`（失敗）と `⚠️`（要手動対応）を確認して対応する。
+   未完了の項目があると終了コードは1になる。各フォルダの出力にある `❌`（失敗）と
+   `⚠️`（要手動対応）を確認し、該当するインストーラを個別に再実行する。
 3. 各フォルダ内のインストーラのみ実行することもできる。
    ```
    zsh vscode/installer.sh office
@@ -74,8 +75,11 @@ iOSアプリ、Hugo、YouTubeチャンネル、個人データに関する設定
 エージェントプロファイルは、Officeでは汎用的なコーディング方針だけを含む
 `coding-agent/profile/AGENTS.office.md` を使用する。
 Private用のプロファイル（AGENTS.md）、Private専用の `zzzmisa-` スキル、エージェントメモリは、
-エージェントが公開審査なしで自由に書き込めるよう、非公開リポジトリ
-Private用の非公開リポジトリで管理する（`misa-slide-compress` は両環境共通のためこのリポジトリ）。
+エージェントが公開審査なしで書き込めるよう、Private用の非公開リポジトリで管理する。
+共通スキルの編集先はこのリポジトリの [coding-agent/skills](coding-agent/skills)。
+スキルを追加したら同フォルダの `installer.sh` の `skill_names` に登録し、
+リポジトリ直下で `zsh coding-agent/skills/installer.sh` を実行すると、
+Codex用の `~/.agents/skills/` とClaude Code用の `~/.claude/skills/` にリンクされる。
 
 ## 読み上げ音声の生成環境（tts/）
 
@@ -120,9 +124,8 @@ zzzmisa-resize-video-for-appstore-ipad "ScreenRecording_06-25-2026 08-43-06_1.MP
 `main`、`master`、`develop`、`dev`、現在のブランチは削除対象外。
 リモートブランチは削除しない。
 
-squashマージされたブランチはGitでは検出できないため削除されない。その補完も含めた掃除は
-`misa-merge-cleanup` スキル（`coding-agent/skills/misa-merge-cleanup`）が
-このコマンドを第一段階として呼び出す形で行う。
+このコマンドはGitの祖先関係で判定する。squashマージを含め、PRごとにマージ後の作業が
+残っていないか確認して片付ける場合は、[misa-merge-cleanup](coding-agent/skills/misa-merge-cleanup/SKILL.md) を使う。
 
 ```
 misa-delete-merged-local-branches

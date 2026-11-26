@@ -22,11 +22,9 @@ for component in "${components[@]}"; do
   dir="$script_dir/$component"
 
   installer="$dir/installer.sh"
-  if [[ -f "$installer" ]]; then
-    echo 📁 "$dir"
-    if ! zsh "$installer" "$DOTFILES_ENV"; then
-      failed_components+=("$component")
-    fi
+  echo 📁 "$dir"
+  if ! zsh "$installer" "$DOTFILES_ENV"; then
+    failed_components+=("$component")
   fi
 done
 

@@ -42,7 +42,7 @@ python3 scripts/aivis-accent-report.py -t "読ませたい一文" --speaker 8887
 - **辞書**（固有名詞・造語の継続利用）:
   `~/dotfiles-mac/tts/aivisspeech-dict.sh add <表記> <カナ> <アクセント核> [priority]`。
   核は「何モーラ目の直後で下がるか」で 0 は平板。一般語に負けて意図しない分割が残る場合は
-  priority を上げる（最大9）。既存項目を確認してから変更し、変更後は `aivisspeech-dict.sh export` で保存する。
+  priority を上げる。既存項目を確認してから変更し、変更後は `aivisspeech-dict.sh export` で保存する。
 - **表記・言い換え**: 同音異義語や一度だけ使う原稿の誤読を局所的に直す。
 - **クエリ編集**: 核の変更は `accent_phrases[].accent` を編集して `/synthesis` に渡す。
   句を分割する場合は `moras` と句構造も編集する必要があり、`accent` の変更だけでは分割されない。

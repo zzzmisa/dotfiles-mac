@@ -35,23 +35,27 @@ link_skill() {
   ln -s "$skill_source" "$destination"
 }
 
-linked_count=0
+missing_skills=()
+
+if (( ${#skill_names[@]} == 0 )); then
+  echo "❌ No agent skills registered in $script_dir/installer.sh" >&2
+  exit 1
+fi
 
 for skill_name in "${skill_names[@]}"; do
   skill_source="$script_dir/$skill_name"
   if [[ ! -f "$skill_source/SKILL.md" ]]; then
-    echo "Skipped missing skill: $skill_source"
+    missing_skills+=("$skill_name")
     continue
   fi
 
   link_skill "$skill_source" "$HOME/.agents/skills"
   link_skill "$skill_source" "$HOME/.claude/skills"
-  linked_count=$((linked_count + 1))
 done
 
-if [[ "$linked_count" -eq 0 ]]; then
-  echo "No agent skills found under $script_dir"
+if (( ${#missing_skills[@]} > 0 )); then
+  echo "❌ Missing SKILL.md for: ${missing_skills[*]}" >&2
   exit 1
 fi
 
-echo "👍 Agent Skills setup is done! Linked $linked_count skill(s)."
+echo "👍 Agent Skills setup is done! Linked ${#skill_names[@]} skill(s)."
