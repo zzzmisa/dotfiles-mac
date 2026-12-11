@@ -33,7 +33,8 @@ link_profile() {
   ln -s "$profile_source" "$destination"
 }
 
-link_profile "$HOME/.claude/CLAUDE.md" # Claude Code のグローバルメモリ
-link_profile "$HOME/.codex/AGENTS.md"  # Codex のグローバル指示
+link_profile "$HOME/.claude/CLAUDE.md"       # Claude Code のグローバルメモリ
+link_profile "$HOME/.codex/AGENTS.md"        # Codex のグローバル指示
+link_profile "$HOME/.gemini/config/AGENTS.md" # Antigravity のグローバル指示
 
 echo "👍 Agent profile setup is done!"

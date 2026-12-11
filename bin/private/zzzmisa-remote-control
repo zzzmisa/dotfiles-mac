@@ -17,7 +17,7 @@ sources_dir="$HOME/mySources"
 log_dir="$HOME/.local/state/zzzmisa/remote-control"
 
 # 引数なしのときに起動するプロジェクト。増減はここを編集する。
-default_projects=(chibireco quiz-apps yokai-ar animal-vision-explorer)
+default_projects=(hub chibireco quiz-apps yokai-ar animal-vision-explorer)
 
 # プロジェクトのremote-controlサーバーのPIDを返す（未起動なら何も出力しない）。
 # プレフィックスの値をトークンとして完全一致で比べるので、
